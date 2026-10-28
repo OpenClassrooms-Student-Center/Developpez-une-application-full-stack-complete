@@ -1,9 +1,9 @@
 <div class="login" fxLayout="row" fxLayoutAlign="center center">
+    <a routerLink="/" data-cy="login-home-link"><mat-icon>arrow_back</mat-icon></a>
     <mat-card>
         <mat-card-header fxLayoutAlign="center center">
             <mat-card-title>Login</mat-card-title>
-        </mat-card-header>
-        <a routerLink="/" data-cy="login-home-link"><mat-icon>arrow_back</mat-icon></a>
+        </mat-card-header>  
         <form class="login-form" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="login-form">
             <mat-card-content fxLayout="column">
                 <mat-form-field fxFlex>
