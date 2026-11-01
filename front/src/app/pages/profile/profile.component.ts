@@ -1,12 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { ShowOnDirtyErrorStateMatcher } from '@angular/material/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Subject, startWith, switchMap } from 'rxjs';
 import { MaterialModule } from '../../../shared/material.module';
 import { TopicService } from '../../core/service/topic.service';
 import { UserService } from '../../core/service/user.service';
 import { AuthService } from '../../core/service/auth.service';
 import { Topic } from '../../core/model/topic.interface';
 import { UserProfile } from '../../core/model/user.interface';
+import { passwordStrengthValidator } from '../../core/validators/password-strength.validator';
 
 @Component({
   imports: [MaterialModule],
@@ -19,16 +22,21 @@ export class ProfileComponent {
   private topicService = inject(TopicService);
   private userService = inject(UserService);
   private authService = inject(AuthService);
+  private refresh$ = new Subject<void>();
 
-  protected readonly topicsList = toSignal(this.topicService.all(), { initialValue: [] as Topic[] });
+  protected readonly topicsList = toSignal(
+    this.refresh$.pipe(startWith(void 0), switchMap(() => this.topicService.all())),
+    { initialValue: [] as Topic[] }
+  );
   protected readonly subscribedTopics = computed(() => this.topicsList().filter(topic => topic.isSubscribed));
   protected readonly user = signal<UserProfile | null>(null);
+  protected readonly passwordErrorStateMatcher = new ShowOnDirtyErrorStateMatcher();
   protected onError = false;
 
   protected form = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     username: ['', [Validators.required]],
-    password: ['']
+    password: ['', [passwordStrengthValidator()]]
   });
 
   constructor() {
@@ -41,9 +49,14 @@ export class ProfileComponent {
     });
   }
 
+  protected unsubscribe(topic: Topic): void {
+    this.topicService.unsubscribe(topic.id).subscribe(() => this.refresh$.next());
+  }
+
   protected onSubmit(): void {
     this.onError = false;
     if (this.form.invalid) {
+      this.form.markAllAsTouched();
       this.onError = true;
       return;
     }

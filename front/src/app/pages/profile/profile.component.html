@@ -1,40 +1,71 @@
-<div class="profile" fxLayout="column" fxLayoutAlign="start center" data-cy="profile">
-  <mat-card class="profile-card">
-    <mat-card-header>
-      <mat-card-title>Mon profil</mat-card-title>
-    </mat-card-header>
-    <mat-card-content fxLayout="column">
-      <p data-cy="profile-current-email">Email : {{ user()?.email }}</p>
-      <p data-cy="profile-current-username">Nom d'utilisateur : {{ user()?.username }}</p>
+<section class="page profile-page" data-cy="profile">
+  <h1 class="profile-title">Profil utilisateur</h1>
 
-      <form [formGroup]="form" (ngSubmit)="onSubmit()" fxLayout="column" data-cy="profile-form">
-        <mat-form-field fxFlex>
-          <input matInput type="email" placeholder="Email" formControlName="email" data-cy="profile-email">
-        </mat-form-field>
-        <mat-form-field fxFlex>
-          <input matInput placeholder="Nom d'utilisateur" formControlName="username" data-cy="profile-username">
-        </mat-form-field>
-        <mat-form-field fxFlex>
-          <input matInput type="password" placeholder="Nouveau mot de passe (optionnel)" formControlName="password" data-cy="profile-password">
-        </mat-form-field>
-        <button mat-raised-button color="primary" type="submit" data-cy="profile-save">Enregistrer</button>
-        @if (onError) {
-          <p class="error" data-cy="profile-error">Une erreur est survenue</p>
-        }
-      </form>
-    </mat-card-content>
-  </mat-card>
+  <div class="visually-hidden">
+    <p data-cy="profile-current-email">Email : {{ user()?.email }}</p>
+    <p data-cy="profile-current-username">Nom d'utilisateur : {{ user()?.username }}</p>
+  </div>
 
-  <mat-card class="subscriptions-card">
-    <mat-card-header>
-      <mat-card-title>Mes abonnements</mat-card-title>
-    </mat-card-header>
-    <mat-card-content fxLayout="column">
+  <form class="profile-form accent-fields" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="profile-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom d'utilisateur</mat-label>
+      <input matInput formControlName="username" autocomplete="username" data-cy="profile-username" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Adresse e-mail</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" data-cy="profile-email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mot de passe</mat-label>
+      <input
+        matInput
+        type="password"
+        formControlName="password"
+        autocomplete="new-password"
+        [errorStateMatcher]="passwordErrorStateMatcher"
+        data-cy="profile-password"
+      />
+      <mat-error data-cy="profile-password-error">
+        Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit" class="profile-submit" data-cy="profile-save">
+      Sauvegarder
+    </button>
+
+    @if (onError) {
+      <p class="form-error" data-cy="profile-error">Une erreur est survenue.</p>
+    }
+  </form>
+
+  <mat-divider class="profile-divider"></mat-divider>
+
+  <section class="subscriptions">
+    <h2 class="subscriptions-title">Abonnements</h2>
+
+    <div class="card-grid">
       @for (topic of subscribedTopics(); track topic.id) {
-        <div>{{ topic.title }}</div>
+        <mat-card class="subscription-card">
+          <mat-card-header>
+            <mat-card-title>{{ topic.title }}</mat-card-title>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="subscription-description">{{ topic.description }}</p>
+          </mat-card-content>
+
+          <mat-card-actions class="subscription-actions">
+            <button mat-flat-button color="primary" type="button" (click)="unsubscribe(topic)">
+              Se désabonner
+            </button>
+          </mat-card-actions>
+        </mat-card>
       } @empty {
-        <p class="empty" data-cy="subscriptions-empty">Aucun abonnement pour le moment.</p>
+        <p class="empty subscription-empty" data-cy="subscriptions-empty">Aucun abonnement pour le moment.</p>
       }
-    </mat-card-content>
-  </mat-card>
-</div>
+    </div>
+  </section>
+</section>

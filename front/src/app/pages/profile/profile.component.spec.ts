@@ -21,13 +21,20 @@ describe('ProfileComponent', () => {
     username: 'e2e_user'
   };
 
+  const updatedUser = {
+    ...user,
+    token: 'updated.jwt.token'
+  };
+
   const topicList: Topic[] = [
     { id: 10, title: 'Angular', description: 'Front framework', isSubscribed: true },
     { id: 20, title: 'Tests', description: 'Testing', isSubscribed: false }
   ];
 
   beforeEach(async () => {
+    vi.clearAllMocks();
     userServiceMock.profile.mockReturnValue(of(user));
+    userServiceMock.update.mockReturnValue(of(updatedUser));
     topicServiceMock.all.mockReturnValue(of(topicList));
 
     await TestBed.configureTestingModule({
@@ -61,5 +68,36 @@ describe('ProfileComponent', () => {
 
     expect(text).toContain('Angular');
     expect(text).not.toContain('Tests');
+  });
+
+  it('should flag a weak password from the first character and not update the profile', () => {
+    component['form'].controls.password.setValue('w');
+
+    expect(component['form'].controls.password.hasError('passwordStrength')).toBe(true);
+
+    component['onSubmit']();
+
+    expect(userServiceMock.update).not.toHaveBeenCalled();
+  });
+
+  it('should update the profile without a password when the field is empty', () => {
+    component['onSubmit']();
+
+    expect(userServiceMock.update).toHaveBeenCalledWith({
+      email: user.email,
+      username: user.username
+    });
+  });
+
+  it('should update the profile with a strong password', () => {
+    component['form'].controls.password.setValue('Password123!');
+
+    component['onSubmit']();
+
+    expect(userServiceMock.update).toHaveBeenCalledWith({
+      email: user.email,
+      username: user.username,
+      password: 'Password123!'
+    });
   });
 });
