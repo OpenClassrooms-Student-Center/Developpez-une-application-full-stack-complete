@@ -1,24 +1,10 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { AbstractControl, FormBuilder, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { catchError, EMPTY } from 'rxjs';
 import { MaterialModule } from '../../../shared/material.module';
 import { AuthService } from '../../core/service/auth.service';
-
-function passwordStrengthValidator(): ValidatorFn {
-  return (control: AbstractControl): ValidationErrors | null => {
-    const value = control.value as string;
-    if (!value) {
-      return null;
-    }
-    const hasUpperCase = /[A-Z]/.test(value);
-    const hasLowerCase = /[a-z]/.test(value);
-    const hasNumeric = /[0-9]/.test(value);
-    const hasSpecialChar = /[^A-Za-z0-9]/.test(value);
-    const valid = hasUpperCase && hasLowerCase && hasNumeric && hasSpecialChar && value.length >= 8;
-    return valid ? null : { passwordStrength: true };
-  };
-}
+import { passwordStrengthValidator } from '../../core/validators/password-strength.validator';
 
 @Component({
   imports: [MaterialModule, RouterLink],

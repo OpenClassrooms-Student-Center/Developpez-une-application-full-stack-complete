@@ -1,30 +1,59 @@
-<div class="signup" fxLayout="row" fxLayoutAlign="center center">
-    <a routerLink="/" data-cy="signup-home-link"><mat-icon>arrow_back</mat-icon></a>
-    <mat-card>
-        <mat-card-header fxLayoutAlign="center center">
-            <mat-card-title>Sign up</mat-card-title>
-        </mat-card-header>
-        <form class="signup-form" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="signup-form">
-            <mat-card-content fxLayout="column">
-                <mat-form-field fxFlex>
-                    <input matInput placeholder="Email" formControlName="email" data-cy="signup-email">
-                </mat-form-field>
-                <mat-form-field fxFlex>
-                    <input matInput placeholder="Username" formControlName="username" data-cy="signup-username">
-                </mat-form-field>
-                <mat-form-field fxFlex>
-                    <input matInput [type]="hide ? 'password' : 'text'" placeholder="Password"
-                        formControlName="password" data-cy="signup-password">
-                    <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
-                        [attr.aria-pressed]="hide">
-                        <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
-                    </button>
-                </mat-form-field>
-            </mat-card-content>
-            <button mat-raised-button color="primary" type="submit" data-cy="signup-submit">Submit</button>
-            @if (onError) {
-                <p class="error" data-cy="signup-error">An error occurred</p>
-            }
-        </form>
-    </mat-card>
-</div>
+<section class="auth-page">
+  <div class="auth-topbar">
+    <a routerLink="/" class="back-link" aria-label="Retour à l'accueil" data-cy="signup-home-link">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <a routerLink="/" class="auth-brand" aria-label="MDD">
+      <img src="/assets/logo_p6.png" alt="MDD" />
+    </a>
+  </div>
+
+  <div class="auth-card">
+    <a routerLink="/" class="auth-mobile-brand" aria-label="MDD">
+      <img src="/assets/logo_p6.png" alt="MDD" />
+    </a>
+
+    <h1 class="auth-title">S'inscrire</h1>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="signup-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Nom d'utilisateur</mat-label>
+        <input matInput formControlName="username" autocomplete="username" data-cy="signup-username" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Adresse e-mail</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" data-cy="signup-email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Mot de passe</mat-label>
+        <input
+          matInput
+          [type]="hide ? 'password' : 'text'"
+          formControlName="password"
+          autocomplete="new-password"
+          data-cy="signup-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hide = !hide"
+          [attr.aria-label]="hide ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
+          [attr.aria-pressed]="hide"
+        >
+          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" type="submit" class="auth-submit" data-cy="signup-submit">
+        S'inscrire
+      </button>
+
+      @if (onError) {
+        <p class="form-error" data-cy="signup-error">L'inscription a échoué. Vérifie les informations saisies.</p>
+      }
+    </form>
+  </div>
+</section>
