@@ -1,44 +1,68 @@
-<div class="post-detail" fxLayout="column" fxLayoutAlign="start center" data-cy="post-detail">
-  <mat-card class="post-card">
-    @if (post(); as current) {
-      <mat-card-header>
-        <mat-card-title data-cy="post-title">{{ current.title }}</mat-card-title>
-        <mat-card-subtitle data-cy="post-meta">{{ current.author }} · {{ current.date | date: 'short' }}</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <p data-cy="post-topic">{{ getTopicName(current.topicId) }}</p>
-        <p data-cy="post-content">{{ current.content }}</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" type="button" (click)="back()" data-cy="post-back">Retour</button>
-      </mat-card-actions>
-    }
-  </mat-card>
+<section class="page post-detail" data-cy="post-detail">
+  <a routerLink="/posts" class="back-link" data-cy="post-back">
+    <mat-icon>arrow_back</mat-icon>
+    <span>Retour aux articles</span>
+  </a>
 
-  <mat-card class="comments-card" data-cy="comments">
-    <mat-card-header>
-      <mat-card-title>Commentaires</mat-card-title>
-    </mat-card-header>
-    <mat-card-content fxLayout="column">
-      @for (comment of comments(); track comment.id) {
-        <div class="comment" data-cy="comment">
-          <div class="comment-meta" data-cy="comment-meta">{{ comment.author }} · {{ comment.date | date: 'short' }}</div>
-          <p data-cy="comment-content">{{ comment.content }}</p>
-        </div>
-      } @empty {
-        <p class="empty" data-cy="comments-empty">Aucun commentaire pour le moment.</p>
-      }
-    </mat-card-content>
-    <mat-card-content>
-      <form class="comment-form" [formGroup]="form" (ngSubmit)="onSubmit()" fxLayout="column" data-cy="comment-form">
-        <mat-form-field fxFlex>
-          <textarea matInput placeholder="Votre commentaire" formControlName="content" rows="3" data-cy="comment-input"></textarea>
-        </mat-form-field>
-        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid" data-cy="comment-submit">Publier</button>
-        @if (onError) {
-          <p class="error" data-cy="comment-error">Une erreur est survenue</p>
+  @if (post(); as current) {
+    <article class="post-article">
+      <h1 class="post-title" data-cy="post-title">{{ current.title }}</h1>
+
+      <div class="post-meta" data-cy="post-meta">
+        <span>{{ current.date | date: 'dd/MM/yyyy' }}</span>
+        <span class="meta-separator">•</span>
+        <span>{{ current.author }}</span>
+        <span class="meta-separator">•</span>
+        <span data-cy="post-topic">{{ getTopicName(current.topicId) }}</span>
+      </div>
+
+      <p class="post-content" data-cy="post-content">{{ current.content }}</p>
+    </article>
+
+    <mat-divider></mat-divider>
+
+    <section class="comments" data-cy="comments">
+      <h2 class="comments-title">Commentaires</h2>
+
+      <div class="comment-list">
+        @for (comment of comments(); track comment.id) {
+          <article class="comment" data-cy="comment">
+            <div class="comment-meta" data-cy="comment-meta">{{ comment.author }} · {{ comment.date | date: 'short' }}</div>
+            <p class="comment-content" data-cy="comment-content">{{ comment.content }}</p>
+          </article>
+        } @empty {
+          <p class="empty" data-cy="comments-empty">Aucun commentaire pour le moment.</p>
         }
+      </div>
+
+      <form class="comment-form" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="comment-form">
+        <mat-form-field appearance="outline" class="comment-field">
+          <mat-label>Commentaire</mat-label>
+          <textarea
+            matInput
+            placeholder="Écrivez ici votre commentaire"
+            formControlName="content"
+            rows="2"
+            data-cy="comment-input"
+          ></textarea>
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          color="primary"
+          type="submit"
+          class="comment-submit"
+          [disabled]="form.invalid"
+          aria-label="Publier le commentaire"
+          data-cy="comment-submit"
+        >
+          <mat-icon>send</mat-icon>
+        </button>
       </form>
-    </mat-card-content>
-  </mat-card>
-</div>
+
+      @if (onError) {
+        <p class="form-error" data-cy="comment-error">Une erreur est survenue.</p>
+      }
+    </section>
+  }
+</section>

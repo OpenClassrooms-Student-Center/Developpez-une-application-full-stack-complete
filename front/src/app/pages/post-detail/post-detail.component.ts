@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map, switchMap } from 'rxjs';
 import { MaterialModule } from '../../../shared/material.module';
@@ -12,7 +12,7 @@ import { Post } from '../../core/model/post.interface';
 import { Comment } from '../../core/model/comment.interface';
 
 @Component({
-  imports: [MaterialModule, DatePipe],
+  imports: [MaterialModule, DatePipe, RouterLink],
   selector: 'app-post-detail',
   styleUrl: './post-detail.component.scss',
   templateUrl: './post-detail.component.html',
@@ -24,7 +24,6 @@ export class PostDetailComponent {
   private commentService = inject(CommentService);
   private topicService = inject(TopicService);
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
 
   private readonly postId = toSignal(
     this.route.paramMap.pipe(map(params => Number(params.get('id')))),
@@ -68,10 +67,6 @@ export class PostDetailComponent {
       },
       error: () => this.onError = true
     });
-  }
-
-  protected back(): void {
-    this.router.navigate(['/posts']);
   }
 
   private loadComments(): void {

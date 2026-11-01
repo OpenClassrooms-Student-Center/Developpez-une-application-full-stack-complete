@@ -46,6 +46,16 @@ describe('PostsComponent', () => {
       expect(text).toContain('authorOne');
       expect(text).toContain('authorTwo');
     });
+
+    it('should link post titles to their detail page without a detail button', () => {
+      const element = fixture.nativeElement as HTMLElement;
+      const links = element.querySelectorAll<HTMLAnchorElement>('[data-cy="post-title"]');
+
+      expect(links).toHaveLength(2);
+      expect(links[0].getAttribute('href')).toBe('/posts/1');
+      expect(links[1].getAttribute('href')).toBe('/posts/2');
+      expect(element.querySelector('[data-cy="detail-button"]')).toBeNull();
+    });
   });
 
   describe('order', () => {

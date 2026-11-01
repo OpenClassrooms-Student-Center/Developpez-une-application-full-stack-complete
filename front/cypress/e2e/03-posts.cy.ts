@@ -64,8 +64,9 @@ describe('Fil d’actualité et articles', () => {
   it('E2E-18 — Consulter un article', () => {
     cy.loginAsE2eUser('/');
 
+    cy.get('[data-cy="detail-button"]').should('not.exist');
     cy.contains('[data-cy="post-card"]', E2E_POSTS.withComment)
-      .find('[data-cy="detail-button"]')
+      .find('[data-cy="post-title"]')
       .click();
 
     cy.get('[data-cy="post-title"]').should('contain', E2E_POSTS.withComment);
@@ -81,7 +82,7 @@ describe('Fil d’actualité et articles', () => {
 
     cy.loginAsE2eUser('/');
     cy.contains('[data-cy="post-card"]', E2E_POSTS.withComment)
-      .find('[data-cy="detail-button"]')
+      .find('[data-cy="post-title"]')
       .click();
 
     cy.get('[data-cy="comment-input"]').type(content);

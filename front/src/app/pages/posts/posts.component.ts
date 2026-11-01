@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { MaterialModule } from '../../../shared/material.module';
 import { PostService } from '../../core/service/post.service';
 import { Post, PostOrder } from '../../core/model/post.interface';
@@ -14,7 +14,6 @@ import { Post, PostOrder } from '../../core/model/post.interface';
 export class PostsComponent {
 
   private postService = inject(PostService);
-  private router = inject(Router);
 
   protected readonly order = signal<PostOrder>('desc');
   protected readonly posts = signal<Post[]>([]);
@@ -26,10 +25,6 @@ export class PostsComponent {
   protected toggleOrder(): void {
     this.order.update(current => (current === 'desc' ? 'asc' : 'desc'));
     this.load();
-  }
-
-  protected openDetail(post: Post): void {
-    this.router.navigate(['/posts', post.id]);
   }
 
   private load(): void {

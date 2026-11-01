@@ -1,37 +1,43 @@
-<div class="list" data-cy="posts-list">
-  <mat-card>
-    <mat-card-header fxLayout="row" fxLayoutAlign="space-between center">
-      <mat-card-title>Posts</mat-card-title>
-      <div fxLayout="row" fxLayoutGap="8px">
-        <button mat-raised-button color="primary" type="button" (click)="toggleOrder()" data-cy="sort-toggle">
-          <mat-icon>{{ order() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
-          <span class="ml1">{{ order() === 'desc' ? 'Plus récents' : 'Plus anciens' }}</span>
-        </button>
-        <a mat-raised-button color="accent" routerLink="/posts/new" data-cy="new-post-link">
-          <mat-icon>add</mat-icon>
-          <span class="ml1">Nouveau post</span>
-        </a>
-      </div>
-    </mat-card-header>
-    <mat-card-content class="items mt2" fxLayout="row" fxLayout.lt-md="column">
-      @for (post of posts(); track post.id) {
-        <mat-card class="item" fxFlex data-cy="post-card">
-          <mat-card-header>
-            <mat-card-title data-cy="post-title">{{ post.title }}</mat-card-title>
-            <mat-card-subtitle data-cy="post-meta">{{ post.author }} · {{ post.date | date: 'short' }}</mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            <p data-cy="post-content">{{ post.content }}</p>
-          </mat-card-content>
-          <mat-card-actions>
-            <button mat-raised-button color="primary" type="button" (click)="openDetail(post)" data-cy="detail-button">
-              Detail
-            </button>
-          </mat-card-actions>
-        </mat-card>
-      } @empty {
-        <p class="empty" data-cy="posts-empty">Aucun post. Abonnez-vous à un topic ou créez un post.</p>
-      }
-    </mat-card-content>
-  </mat-card>
-</div>
+<section class="page" data-cy="posts-list">
+  <h1 class="visually-hidden">Articles</h1>
+
+  <div class="list-toolbar">
+    <a mat-flat-button color="primary" routerLink="/posts/new" data-cy="new-post-link">
+      <span>Créer un article</span>
+    </a>
+
+    <button
+      mat-button
+      type="button"
+      class="sort-toggle"
+      (click)="toggleOrder()"
+      [attr.aria-label]="order() === 'desc' ? 'Trier par date : plus récents' : 'Trier par date : plus anciens'"
+      data-cy="sort-toggle"
+    >
+      <span>Trier par :</span>
+      <mat-icon iconPositionEnd>{{ order() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+    </button>
+  </div>
+
+  <div class="card-grid">
+    @for (post of posts(); track post.id) {
+      <mat-card class="post-card" data-cy="post-card">
+        <mat-card-header>
+          <a mat-card-title class="post-title-link" [routerLink]="['/posts', post.id]" data-cy="post-title">
+            {{ post.title }}
+          </a>
+          <mat-card-subtitle class="post-meta" data-cy="post-meta">
+            <span>{{ post.date | date: 'dd/MM/yyyy' }}</span>
+            <span>{{ post.author }}</span>
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p class="post-excerpt" data-cy="post-content">{{ post.content }}</p>
+        </mat-card-content>
+      </mat-card>
+    } @empty {
+      <p class="empty" data-cy="posts-empty">Aucun article. Abonnez-vous à un thème ou créez un article.</p>
+    }
+  </div>
+</section>
