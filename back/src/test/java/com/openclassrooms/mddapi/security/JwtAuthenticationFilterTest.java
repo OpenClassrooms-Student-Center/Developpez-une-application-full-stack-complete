@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpHeaders;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -110,6 +111,23 @@ class JwtAuthenticationFilterTest {
         filter.doFilter(request, response, filterChain);
 
         assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void doFilter_whenAlreadyAuthenticated_skipsLoadingUser() throws Exception {
+        UsernamePasswordAuthenticationToken existingAuth =
+                new UsernamePasswordAuthenticationToken("existing", null, List.of());
+        SecurityContextHolder.getContext().setAuthentication(existingAuth);
+
+        request.addHeader(HttpHeaders.AUTHORIZATION, "Bearer valid.jwt");
+        when(jwtService.extractValidSubject("valid.jwt")).thenReturn(Optional.of(SUBJECT));
+
+        filter.doFilter(request, response, filterChain);
+
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isSameAs(existingAuth);
+        verify(jwtService).extractValidSubject("valid.jwt");
+        verifyNoInteractions(userDetailsService);
         verify(filterChain).doFilter(request, response);
     }
 }
