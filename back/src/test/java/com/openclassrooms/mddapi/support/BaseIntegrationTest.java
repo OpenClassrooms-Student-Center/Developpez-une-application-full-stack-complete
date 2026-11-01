@@ -37,7 +37,7 @@ import com.openclassrooms.mddapi.repository.TopicRepository;
 @Import(BaseIntegrationTest.MySqlContainerConfiguration.class)
 public abstract class BaseIntegrationTest {
 
-    protected static final String PASSWORD = "password123";
+    protected static final String PASSWORD = "Password123!";
     protected static final long UNKNOWN_ID = 9999L;
 
     @Autowired

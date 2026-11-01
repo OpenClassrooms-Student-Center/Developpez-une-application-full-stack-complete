@@ -1,11 +1,12 @@
 package com.openclassrooms.mddapi.dto.user;
 
+import com.openclassrooms.mddapi.validation.NullOrBlankOrStrongPassword;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 
 public record UpdateUserProfileRequest(
         @NotBlank @Email String email,
         @NotBlank String username,
-        @Size(min = 8) String password) {
+        @NullOrBlankOrStrongPassword String password) {
 }

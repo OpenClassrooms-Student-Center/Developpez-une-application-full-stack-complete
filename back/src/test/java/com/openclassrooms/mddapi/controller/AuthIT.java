@@ -72,6 +72,15 @@ class AuthIT extends BaseIntegrationTest {
     }
 
     @Test
+    void register_whenWeakPassword_returnsBadRequest() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(registerBody(EMAIL, USERNAME, "password123")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Validation failed"));
+    }
+
+    @Test
     void login_whenValidCredentials_returnsToken() throws Exception {
         userRepository.save(newUser(EMAIL, USERNAME, PASSWORD));
 

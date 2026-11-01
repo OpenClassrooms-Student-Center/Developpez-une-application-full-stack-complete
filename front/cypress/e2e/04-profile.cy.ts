@@ -32,4 +32,24 @@ describe('Profil utilisateur', () => {
     cy.url().should('eq', 'http://localhost:4200/');
     cy.get('[data-cy="feed"]').should('be.visible');
   });
+
+  it('E2E-10b — Refuser un mot de passe faible lors de la modification du profil', () => {
+    cy.intercept('PUT', '**/api/users/me').as('updateProfile');
+
+    cy.loginAsE2eUser('/profile');
+
+    cy.get('[data-cy="profile-password"]').clear().type('weakpassword');
+    cy.get('[data-cy="profile-password-error"]').should('be.visible');
+    cy.get('[data-cy="profile-save"]').click();
+
+    cy.get('[data-cy="profile-error"]').should('be.visible');
+    cy.get('@updateProfile.all').should('have.length', 0);
+    cy.url().should('include', '/profile');
+
+    cy.get('[data-cy="logout"]').click();
+    cy.loginViaUi(E2E_USERS.subscriber.email, E2E_USERS.subscriber.password);
+
+    cy.url().should('eq', 'http://localhost:4200/');
+    cy.get('[data-cy="feed"]').should('be.visible');
+  });
 });
