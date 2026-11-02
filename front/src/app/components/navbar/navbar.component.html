@@ -1,14 +1,82 @@
 @if (isLoggedIn()) {
-  <mat-toolbar color="primary" class="navbar" data-cy="navbar">
-    <div class="navbar-brand">
-      <a routerLink="/" class="brand-link">MDD</a>
+  <mat-toolbar class="navbar" data-cy="navbar">
+    <div class="navbar-inner">
+      <a routerLink="/" class="brand-link" aria-label="MDD">
+        <img src="/assets/logo_p6.png" alt="MDD" class="brand-logo" />
+      </a>
+
+      <span class="spacer"></span>
+
+      @if (isMobile()) {
+        <button
+          mat-icon-button
+          type="button"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="mobile-nav-drawer"
+          [attr.aria-label]="mobileMenuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+          data-cy="navbar-menu"
+        >
+          <mat-icon>menu</mat-icon>
+        </button>
+      } @else {
+        <nav class="navbar-links">
+          <button mat-button type="button" class="logout-link" (click)="logout()" data-cy="logout">
+            Se déconnecter
+          </button>
+          <a mat-button routerLink="/posts" routerLinkActive="active-link" data-cy="nav-posts">Articles</a>
+          <a mat-button routerLink="/topics" routerLinkActive="active-link" data-cy="nav-topics">Thèmes</a>
+          <a
+            mat-icon-button
+            routerLink="/profile"
+            routerLinkActive="active-link"
+            aria-label="Mon profil"
+            data-cy="nav-profile"
+          >
+            <mat-icon>account_circle</mat-icon>
+          </a>
+        </nav>
+      }
     </div>
-    <span class="spacer"></span>
-    <nav class="navbar-links">
-      <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" data-cy="nav-home">Accueil</a>
-      <a mat-button routerLink="/posts" routerLinkActive="active-link" data-cy="nav-posts">Articles</a>
-      <a mat-button routerLink="/topics" routerLinkActive="active-link" data-cy="nav-topics">Thématiques</a>
-      <button mat-button type="button" (click)="logout()" data-cy="logout">Se déconnecter</button>
-    </nav>
   </mat-toolbar>
+
+  @if (isMobile() && mobileMenuOpen()) {
+    <button
+      type="button"
+      class="mobile-menu-backdrop"
+      aria-label="Fermer le menu"
+      (click)="closeMobileMenu()"
+    ></button>
+
+    <aside
+      id="mobile-nav-drawer"
+      class="mobile-drawer"
+      aria-label="Navigation principale"
+      data-cy="navbar-drawer"
+    >
+      <nav class="mobile-drawer-links">
+        <button mat-button type="button" class="logout-link" (click)="logout()" data-cy="logout">
+          Se déconnecter
+        </button>
+        <a mat-button routerLink="/posts" routerLinkActive="active-link" (click)="closeMobileMenu()" data-cy="nav-posts">
+          Articles
+        </a>
+        <a mat-button routerLink="/topics" routerLinkActive="active-link" (click)="closeMobileMenu()" data-cy="nav-topics">
+          Thèmes
+        </a>
+      </nav>
+
+      <a
+        mat-icon-button
+        routerLink="/profile"
+        routerLinkActive="active-link"
+        class="mobile-profile"
+        aria-label="Mon profil"
+        data-cy="nav-profile"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>account_circle</mat-icon>
+      </a>
+    </aside>
+  }
 }
