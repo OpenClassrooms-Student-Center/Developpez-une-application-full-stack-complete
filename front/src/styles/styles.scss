@@ -189,6 +189,11 @@ p {
   gap: 8px;
 }
 
+.auth-form .mat-mdc-form-field label.mdc-floating-label,
+.auth-form .mat-mdc-form-field label.mdc-floating-label * {
+  pointer-events: none;
+}
+
 .auth-submit {
   width: 100%;
   height: 48px;
