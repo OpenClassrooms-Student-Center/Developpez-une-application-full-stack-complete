@@ -1,29 +1,36 @@
-<div class="createpost" fxLayout="row" fxLayoutAlign="center center">
-  <mat-card>
-    <mat-card-header fxLayoutAlign="center center">
-      <mat-card-title>Nouveau post</mat-card-title>
-    </mat-card-header>
-    <form class="createpost-form" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="create-post-form">
-      <mat-card-content fxLayout="column">
-        <mat-form-field fxFlex>
-          <mat-label>Topic</mat-label>
-          <mat-select formControlName="topicId" data-cy="create-post-topic">
-            @for (topic of topics(); track topic.id) {
-              <mat-option [value]="topic.id">{{ topic.title }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field fxFlex>
-          <input matInput placeholder="Titre" formControlName="title" data-cy="create-post-title">
-        </mat-form-field>
-        <mat-form-field fxFlex>
-          <textarea matInput placeholder="Contenu" formControlName="content" rows="8" data-cy="create-post-content"></textarea>
-        </mat-form-field>
-      </mat-card-content>
-      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid" data-cy="create-post-submit">Publier</button>
-      @if (onError) {
-        <p class="error" data-cy="create-post-error">Une erreur est survenue</p>
-      }
-    </form>
-  </mat-card>
-</div>
+<section class="page create-post-page">
+  <a routerLink="/posts" class="back-link create-post-back" aria-label="Retour aux articles">
+    <mat-icon>arrow_back</mat-icon>
+  </a>
+
+  <h1 class="create-post-title">Créer un nouvel article</h1>
+
+  <form class="create-post-form accent-fields" [formGroup]="form" (ngSubmit)="onSubmit()" data-cy="create-post-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Sélectionner un thème</mat-label>
+      <mat-select formControlName="topicId" data-cy="create-post-topic">
+        @for (topic of topics(); track topic.id) {
+          <mat-option [value]="topic.id">{{ topic.title }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Titre de l'article</mat-label>
+      <input matInput formControlName="title" data-cy="create-post-title" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contenu de l'article</mat-label>
+      <textarea matInput formControlName="content" rows="10" data-cy="create-post-content"></textarea>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit" class="create-post-submit" data-cy="create-post-submit">
+      Créer
+    </button>
+
+    @if (onError) {
+      <p class="form-error" data-cy="create-post-error">Une erreur est survenue.</p>
+    }
+  </form>
+</section>
