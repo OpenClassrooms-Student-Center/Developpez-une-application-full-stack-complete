@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TopiccardComponent } from './topiccard.component';
 import { Topic } from '../../core/model/topic.interface';
+import { describe, expect, it, vi } from 'vitest';
 
 describe('TopiccardComponent', () => {
   let component: TopiccardComponent;
@@ -27,5 +28,11 @@ describe('TopiccardComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should emit subscribe event when onSubscribe is called', () => {
+    const emitSpy = vi.spyOn(component.subscribe, 'emit');
+    (component as any).onSubscribe();
+    expect(emitSpy).toHaveBeenCalledWith(topic);
   });
 });

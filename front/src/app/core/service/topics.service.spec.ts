@@ -39,6 +39,21 @@ it('should call endpoint', () => {
   const req = httpMock.expectOne('http://localhost:8080/api/topics');
   expect(req.request.method).toBe('GET');
   req.flush(topicList);
-})
+});
+
+it('should subscribe to a topic', () => {
+  topicService.subscribe(1).subscribe();
+  const req = httpMock.expectOne('http://localhost:8080/api/topics/1/subscribe');
+  expect(req.request.method).toBe('POST');
+  expect(req.request.body).toEqual({});
+  req.flush(null);
+});
+
+it('should unsubscribe from a topic', () => {
+  topicService.unsubscribe(1).subscribe();
+  const req = httpMock.expectOne('http://localhost:8080/api/topics/1/subscribe');
+  expect(req.request.method).toBe('DELETE');
+  req.flush(null);
+});
 
 });
