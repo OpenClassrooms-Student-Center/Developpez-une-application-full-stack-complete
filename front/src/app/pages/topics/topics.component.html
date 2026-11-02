@@ -1,9 +1,9 @@
-<div class="list" data-cy="topics-list">
-  <mat-card>
-    <div class="items mt2" fxLayout="row" fxLayout.lt-md="column">
-      @for (topic of topicsList() ; track topic.id) {
-        <app-topicscard [topic]="topic" (subscribe)="onSubscribe($event)" (detail)="onDetail()" fxFlex></app-topicscard>
-      }
-    </div>
-  </mat-card>
-</div>
+<section class="page" data-cy="topics-list">
+  <h1 class="visually-hidden">Thèmes</h1>
+
+  <div class="card-grid">
+    @for (topic of topicsList(); track topic.id) {
+      <app-topicscard [topic]="topic" (subscribe)="onSubscribe($event)"></app-topicscard>
+    }
+  </div>
+</section>

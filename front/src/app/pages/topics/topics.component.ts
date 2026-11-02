@@ -29,8 +29,4 @@ export class TopicsComponent {
     obs.subscribe(() => this.refresh$.next());
   }
 
-  protected onDetail(): void {
-    return;
-  }
-
 }

@@ -8,7 +8,7 @@ import { Topic } from '../../core/model/topic.interface';
 describe('TopicsComponent', () => {
   let component: TopicsComponent;
   let fixture: ComponentFixture<TopicsComponent>;
-  const topicServiceMock = { all: vi.fn() };
+  const topicServiceMock = { all: vi.fn(), subscribe: vi.fn(), unsubscribe: vi.fn() };
 
   const topicList: Topic[] = [
     {id: 1, description: 'Description One', title: 'AwsomeOne', isSubscribed: true},
@@ -17,6 +17,8 @@ describe('TopicsComponent', () => {
 
   beforeEach(async () => {
     topicServiceMock.all.mockReturnValue(of(topicList));
+    topicServiceMock.subscribe.mockReturnValue(of(void 0));
+    topicServiceMock.unsubscribe.mockReturnValue(of(void 0));
 
     await TestBed.configureTestingModule({
       imports: [TopicsComponent],
@@ -33,6 +35,18 @@ describe('TopicsComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should call unsubscribe when topic is subscribed', () => {
+    (component as any).onSubscribe(topicList[0]);
+    expect(topicServiceMock.unsubscribe).toHaveBeenCalledWith(1);
+    expect(topicServiceMock.subscribe).not.toHaveBeenCalled();
+  });
+
+  it('should call subscribe when topic is not subscribed', () => {
+    (component as any).onSubscribe(topicList[1]);
+    expect(topicServiceMock.subscribe).toHaveBeenCalledWith(2);
+    expect(topicServiceMock.unsubscribe).not.toHaveBeenCalled();
+  });
+
   describe('template', () => {
     it('should display the topics', () => {
       const text = fixture.nativeElement.textContent as string;
@@ -42,14 +56,12 @@ describe('TopicsComponent', () => {
     });
 
     it('should show the subscribe button', () => {
-      // TODO 
       fixture.detectChanges();
 
       expect(fixture.nativeElement.textContent).toContain('S\'abonner');
     });
 
     it('should show the already subscribed button when the user has already subscribe', () => {
-      // TODO 
       fixture.detectChanges();
 
       expect(fixture.nativeElement.textContent).toContain('Déjà abonné');
