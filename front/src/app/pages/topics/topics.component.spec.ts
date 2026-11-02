@@ -36,13 +36,15 @@ describe('TopicsComponent', () => {
   });
 
   it('should call unsubscribe when topic is subscribed', () => {
-    (component as any).onSubscribe(topicList[0]);
+    const testComponent = component as unknown as { onSubscribe: (topic: Topic) => void };
+    testComponent.onSubscribe(topicList[0]);
     expect(topicServiceMock.unsubscribe).toHaveBeenCalledWith(1);
     expect(topicServiceMock.subscribe).not.toHaveBeenCalled();
   });
 
   it('should call subscribe when topic is not subscribed', () => {
-    (component as any).onSubscribe(topicList[1]);
+    const testComponent = component as unknown as { onSubscribe: (topic: Topic) => void };
+    testComponent.onSubscribe(topicList[1]);
     expect(topicServiceMock.subscribe).toHaveBeenCalledWith(2);
     expect(topicServiceMock.unsubscribe).not.toHaveBeenCalled();
   });

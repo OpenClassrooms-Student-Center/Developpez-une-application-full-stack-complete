@@ -1,14 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HomeComponent } from './home.component';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { AuthService } from '../../core/service/auth.service';
 import { signal } from '@angular/core';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
   let fixture: ComponentFixture<HomeComponent>;
-  let authServiceMock: { isLoggedIn: any };
+  let authServiceMock: Pick<AuthService, 'isLoggedIn'>;
 
   beforeEach(async () => {
     localStorage.clear();

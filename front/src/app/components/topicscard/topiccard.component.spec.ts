@@ -32,7 +32,8 @@ describe('TopiccardComponent', () => {
 
   it('should emit subscribe event when onSubscribe is called', () => {
     const emitSpy = vi.spyOn(component.subscribe, 'emit');
-    (component as any).onSubscribe();
+    const testComponent = component as unknown as { onSubscribe: () => void };
+    testComponent.onSubscribe();
     expect(emitSpy).toHaveBeenCalledWith(topic);
   });
 });
