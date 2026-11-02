@@ -1,0 +1,39 @@
+@use './breakpoints' as bp;
+
+:root {
+  --mdd-bg: #ffffff;
+  --mdd-surface: #ffffff;
+  --mdd-surface-muted: #f7f7f7;
+  --mdd-surface-strong: #efeff1;
+
+  --mdd-text: #222222;
+  --mdd-text-muted: #666666;
+  --mdd-text-soft: #888888;
+
+  --mdd-border: #d9d9d9;
+  --mdd-divider: #e5e5e5;
+
+  --mdd-accent: #6f4ae6;
+  --mdd-accent-strong: #5936cc;
+  --mdd-accent-soft: #efeaff;
+  --mdd-danger: #8b1e1e;
+  --mdd-danger-bg: #fdecea;
+  --mdd-danger-text: #b3261e;
+  --mdd-border-strong: #808080;
+
+  --mdd-radius-sm: 8px;
+  --mdd-radius-md: 12px;
+  --mdd-radius-lg: 16px;
+
+  --mdd-shadow: 0 1px 2px rgb(17 17 26 / 4%);
+  --mdd-max-width: 1120px;
+  --mdd-gutter: 24px;
+  --mdd-navbar-height: 64px;
+}
+
+@include bp.mobile {
+  :root {
+    --mdd-gutter: 16px;
+    --mdd-navbar-height: 56px;
+  }
+}

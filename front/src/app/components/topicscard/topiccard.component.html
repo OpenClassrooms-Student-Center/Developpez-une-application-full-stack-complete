@@ -1,27 +1,21 @@
-<mat-card class="item" data-cy="topic-card">
+<mat-card class="topic-card" data-cy="topic-card">
   <mat-card-header>
     <mat-card-title data-cy="topic-title">{{ topic.title }}</mat-card-title>
   </mat-card-header>
+
   <mat-card-content>
-    <p>
-      {{ topic.description }}
-    </p>
+    <p class="topic-description">Description : {{ topic.description }}</p>
   </mat-card-content>
-  <mat-card-actions>
+
+  <mat-card-actions class="topic-actions">
     @if (topic.isSubscribed) {
-      <button mat-raised-button color="primary" type="button" (click)="onSubscribe()" data-cy="subscribed-button">
-        <mat-icon>check_circle</mat-icon>
-        <span class="ml1">Déjà abonné</span>
+      <button mat-stroked-button type="button" class="subscribed-button" (click)="onSubscribe()" data-cy="subscribed-button">
+        <span>Déjà abonné</span>
       </button>
     } @else {
-      <button mat-raised-button color="primary" type="button" (click)="onSubscribe()" data-cy="subscribe-button">
-        <mat-icon>add_circle</mat-icon>
-        <span class="ml1">S'abonner</span>
+      <button mat-flat-button color="primary" type="button" (click)="onSubscribe()" data-cy="subscribe-button">
+        <span>S'abonner</span>
       </button>
     }
-    <button mat-raised-button color="accent" type="button" (click)="onDetail()" data-cy="topic-detail-button">
-      <span class="ml1">Detail</span>
-    </button>
   </mat-card-actions>
 </mat-card>
-

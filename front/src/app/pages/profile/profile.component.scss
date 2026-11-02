@@ -1,0 +1,78 @@
+@use '../../../styles/breakpoints' as bp;
+
+.profile-page {
+  max-width: 900px;
+}
+
+.profile-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: center;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.profile-submit {
+  align-self: center;
+  min-width: 180px;
+  height: 44px;
+  margin-top: 8px;
+}
+
+.profile-divider {
+  margin: 40px 0 32px;
+}
+
+.subscriptions-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.subscription-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.subscription-description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--mdd-text-muted);
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.subscription-actions {
+  justify-content: center;
+  margin-top: auto;
+}
+
+.subscription-empty {
+  grid-column: 1 / -1;
+}
+
+@include bp.mobile {
+  .profile-title {
+    font-size: 24px;
+  }
+
+  .profile-submit {
+    width: 100%;
+  }
+
+  .profile-divider {
+    margin: 32px 0 24px;
+  }
+}

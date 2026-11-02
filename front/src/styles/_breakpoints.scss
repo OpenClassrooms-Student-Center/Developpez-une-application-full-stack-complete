@@ -1,0 +1,20 @@
+$breakpoint-mobile-max: 767px;
+$breakpoint-tablet-min: 768px;
+
+@mixin mobile {
+  @media (max-width: #{$breakpoint-mobile-max}) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: #{$breakpoint-tablet-min}) {
+    @content;
+  }
+}
+
+@mixin tablet-down {
+  @media (max-width: #{$breakpoint-mobile-max}) {
+    @content;
+  }
+}

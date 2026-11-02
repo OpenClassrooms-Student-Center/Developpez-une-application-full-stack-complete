@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as bp;
+
 .post-detail {
   max-width: 860px;
 }
@@ -85,7 +87,25 @@
   margin-top: 8px;
 }
 
-@media (max-width: 767px) {
+@include bp.mobile {
+  .post-title {
+    font-size: 24px;
+  }
+
+  .post-content {
+    margin-top: 20px;
+  }
+
+  .comments {
+    padding-top: 24px;
+  }
+
+  .comment-form {
+    gap: 4px;
+  }
+}
+
+@include bp.mobile {
   .post-title {
     font-size: 24px;
   }

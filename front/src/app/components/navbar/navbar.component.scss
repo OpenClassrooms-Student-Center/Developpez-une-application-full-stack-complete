@@ -1,17 +1,38 @@
+@use '../../../styles/breakpoints' as bp;
+
 .navbar {
-  display: flex;
-  align-items: center;
+  --mat-toolbar-standard-height: var(--mdd-navbar-height);
+  --mat-toolbar-mobile-height: var(--mdd-navbar-height);
+
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--mdd-navbar-height);
+  padding: 0;
+  border-bottom: 1px solid var(--mdd-divider);
+  background: var(--mdd-surface);
+  color: var(--mdd-text);
 }
 
-.navbar-brand {
+.navbar-inner {
   display: flex;
   align-items: center;
+  width: 100%;
+  max-width: var(--mdd-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--mdd-gutter);
 }
 
 .brand-link {
-  color: inherit;
-  text-decoration: none;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo {
+  display: block;
+  width: 72px;
+  height: auto;
 }
 
 .spacer {
@@ -20,10 +41,75 @@
 
 .navbar-links {
   display: flex;
-  gap: 8px;
   align-items: center;
+  gap: 4px;
+}
+
+.navbar-links a,
+.navbar-links button {
+  color: var(--mdd-text);
+}
+
+.logout-link {
+  color: var(--mdd-danger) !important;
 }
 
 .active-link {
+  color: var(--mdd-accent) !important;
   font-weight: 600;
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  padding: 0;
+  border: 0;
+  background: rgb(17 17 26 / 35%);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  width: 50vw;
+  min-width: 200px;
+  max-width: 320px;
+  padding: 24px 16px;
+  border-left: 1px solid var(--mdd-border);
+  background: var(--mdd-surface);
+  box-shadow: -8px 0 24px rgb(17 17 26 / 8%);
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-drawer-links a,
+.mobile-drawer-links button {
+  justify-content: flex-start;
+  min-height: 44px;
+  color: var(--mdd-text);
+  font-size: 16px;
+  text-align: left;
+}
+
+.mobile-profile {
+  align-self: flex-end;
+  margin-top: auto;
+  border: 1px solid var(--mdd-border);
+  border-radius: 50%;
+}
+
+@include bp.mobile {
+  .brand-logo {
+    width: 64px;
+  }
 }

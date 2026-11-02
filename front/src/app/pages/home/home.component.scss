@@ -1,7 +1,69 @@
-.center {
-  height: 100vh;
+@use '../../../styles/breakpoints' as bp;
+
+.home {
+  --home-actions-width: 352px;
+
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 100dvh;
+  padding: 32px var(--mdd-gutter);
+}
+
+.home-logo {
+  display: block;
+  width: 100%;
+  max-width: var(--home-actions-width);
+  height: auto;
+}
+
+.home-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--home-actions-width);
+}
+
+.home-button {
+  --mat-button-outlined-outline-color: var(--mdd-border-strong);
+  --mat-button-outlined-label-text-color: var(--mdd-text);
+
+  min-width: 168px;
+  height: 44px;
+}
+
+.home-button:hover {
+  --mat-button-outlined-outline-color: var(--mdd-accent);
+  --mat-button-outlined-label-text-color: var(--mdd-accent);
+}
+
+@include bp.tablet-up {
+  .home {
+    --home-actions-width: 368px;
+  }
+
+  .home-actions {
+    gap: 32px;
+  }
+}
+
+@include bp.mobile {
+  .home {
+    --home-actions-width: 320px;
+
+    gap: 32px;
+  }
+
+  .home-actions {
+    flex-direction: column;
+  }
+
+  .home-button {
+    width: 100%;
+  }
 }

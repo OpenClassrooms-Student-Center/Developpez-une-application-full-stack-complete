@@ -1,11 +1,16 @@
 @if (!isLoggedIn()) {
-  <div class="center" data-cy="home">
-    <img src="/assets/logo_p6.png" alt="logo" />
-    <h1>Welcome to MDD</h1>
-    <button mat-raised-button color="primary" routerLink="/login" class="btn" aria-label="Go to login page" data-cy="login-link">Se connecter</button>
-    <button mat-raised-button color="primary" routerLink="/signup" class="btn" aria-label="Go to subscribe page" data-cy="signup-link">S'inscrire</button>
-  </div>
+  <section class="home" data-cy="home">
+    <h1 class="visually-hidden">Welcome to MDD</h1>
+    <img class="home-logo" src="/assets/logo_p6.png" alt="MDD" />
+    <div class="home-actions">
+      <a mat-stroked-button routerLink="/login" class="home-button" aria-label="Aller à la page de connexion" data-cy="login-link">
+        Se connecter
+      </a>
+      <a mat-stroked-button routerLink="/signup" class="home-button" aria-label="Aller à la page d'inscription" data-cy="signup-link">
+        S'inscrire
+      </a>
+    </div>
+  </section>
 } @else {
   <app-feed></app-feed>
 }
-

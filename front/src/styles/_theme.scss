@@ -1,0 +1,30 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$violet-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: #6f4ae6,
+      on-primary: #ffffff,
+      primary-container: #efeaff,
+      on-primary-container: #241a4d,
+      surface: #ffffff,
+      on-surface: #222222,
+      on-surface-variant: #666666,
+      outline: #808080,
+      outline-variant: #dddddd,
+    )
+  );
+}

@@ -1,0 +1,40 @@
+@use '../../../styles/breakpoints' as bp;
+
+.create-post-page {
+  max-width: 620px;
+}
+
+.create-post-back {
+  margin-bottom: 8px;
+}
+
+.create-post-title {
+  margin: 8px 0 24px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: center;
+}
+
+.create-post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-post-submit {
+  align-self: center;
+  min-width: 180px;
+  height: 44px;
+  margin-top: 8px;
+}
+
+@include bp.mobile {
+  .create-post-title {
+    font-size: 24px;
+  }
+
+  .create-post-submit {
+    width: 100%;
+  }
+}

@@ -1,0 +1,26 @@
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.topic-description {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--mdd-text);
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.topic-actions {
+  justify-content: center;
+  margin-top: auto;
+}
+
+.subscribed-button {
+  --mat-button-outlined-label-text-color: #ffffff;
+  --mat-button-outlined-outline-color: var(--mdd-text-muted);
+  background-color: var(--mdd-text-muted);
+}
