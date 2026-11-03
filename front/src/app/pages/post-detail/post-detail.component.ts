@@ -1,10 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map, switchMap } from 'rxjs';
-import { MaterialModule } from '../../../shared/material.module';
 import { PostService } from '../../core/service/post.service';
 import { CommentService } from '../../core/service/comment.service';
 import { TopicService } from '../../core/service/topic.service';
@@ -12,7 +16,7 @@ import { Post } from '../../core/model/post.interface';
 import { Comment } from '../../core/model/comment.interface';
 
 @Component({
-  imports: [MaterialModule, DatePipe, RouterLink],
+  imports: [ReactiveFormsModule, MatButtonModule, MatDividerModule, MatFormFieldModule, MatIconModule, MatInputModule, DatePipe, RouterLink],
   selector: 'app-post-detail',
   styleUrl: './post-detail.component.scss',
   templateUrl: './post-detail.component.html',

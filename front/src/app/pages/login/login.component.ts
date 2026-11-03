@@ -1,12 +1,15 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { catchError, EMPTY } from 'rxjs';
-import { MaterialModule } from '../../../shared/material.module';
 import { AuthService } from '../../core/service/auth.service';
 
 @Component({
-  imports: [MaterialModule, RouterLink],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.component.scss',
   templateUrl: './login.component.html',

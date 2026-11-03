@@ -1,12 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { MaterialModule } from '../../../shared/material.module';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
 import { PostService } from '../../core/service/post.service';
 import { Post, PostOrder } from '../../core/model/post.interface';
 
 @Component({
-  imports: [MaterialModule, RouterLink, DatePipe],
+  imports: [MatButtonModule, MatCardModule, MatIconModule, RouterLink, DatePipe],
   selector: 'app-feed',
   styleUrl: './feed.component.scss',
   templateUrl: './feed.component.html',

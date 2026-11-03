@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { MaterialModule } from '../../../shared/material.module';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { Topic } from '../../core/model/topic.interface';
 
 @Component({
-  imports: [MaterialModule],
+  imports: [MatButtonModule, MatCardModule],
   selector: 'app-topicscard',
   styleUrl: './topiccard.component.scss',
   templateUrl: './topiccard.component.html',

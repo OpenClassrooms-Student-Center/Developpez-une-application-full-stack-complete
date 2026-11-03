@@ -2,12 +2,11 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TopicService } from '../../core/service/topic.service';
 import { Topic } from '../../core/model/topic.interface';
-import { MaterialModule } from '../../../shared/material.module';
 import { TopiccardComponent } from '../../components/topicscard/topiccard.component';
 import { Subject, startWith, switchMap } from 'rxjs';
 
 @Component({
-  imports: [MaterialModule, TopiccardComponent],
+  imports: [TopiccardComponent],
   selector: 'app-topics',
   styleUrl: './topics.component.scss',
   templateUrl: './topics.component.html',

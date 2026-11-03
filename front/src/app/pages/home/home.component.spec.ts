@@ -35,7 +35,7 @@ describe('HomeComponent', () => {
 
   it('should render the heading and the start button', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Welcome to MDD');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Bienvenue sur MDD');
     expect(compiled.querySelectorAll('a.home-button').length).toBe(2);
   });
 });

@@ -1,5 +1,9 @@
 @use '../../../styles/breakpoints' as bp;
 
+.feed-placeholder {
+  min-height: 60vh;
+}
+
 .home {
   --home-actions-width: 352px;
 
@@ -30,16 +34,33 @@
 }
 
 .home-button {
-  --mat-button-outlined-outline-color: var(--mdd-border-strong);
-  --mat-button-outlined-label-text-color: var(--mdd-text);
-
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 168px;
   height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--mdd-border-strong);
+  border-radius: var(--mdd-radius-sm);
+  background: transparent;
+  color: var(--mdd-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
 }
 
 .home-button:hover {
-  --mat-button-outlined-outline-color: var(--mdd-accent);
-  --mat-button-outlined-label-text-color: var(--mdd-accent);
+  border-color: var(--mdd-accent);
+  background: color-mix(in srgb, var(--mdd-accent) 6%, transparent);
+  color: var(--mdd-accent);
+}
+
+.home-button:focus-visible {
+  outline: 2px solid var(--mdd-accent);
+  outline-offset: 2px;
 }
 
 @include bp.tablet-up {

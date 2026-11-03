@@ -1,14 +1,18 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MaterialModule } from '../../../shared/material.module';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { PostService } from '../../core/service/post.service';
 import { TopicService } from '../../core/service/topic.service';
 import { Topic } from '../../core/model/topic.interface';
 
 @Component({
-  imports: [MaterialModule, RouterLink],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, RouterLink],
   selector: 'app-createpost',
   styleUrl: './createpost.component.scss',
   templateUrl: './createpost.component.html',

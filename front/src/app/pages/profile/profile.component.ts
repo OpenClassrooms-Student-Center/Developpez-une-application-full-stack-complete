@@ -1,9 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { ShowOnDirtyErrorStateMatcher } from '@angular/material/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject, startWith, switchMap } from 'rxjs';
-import { MaterialModule } from '../../../shared/material.module';
 import { TopicService } from '../../core/service/topic.service';
 import { UserService } from '../../core/service/user.service';
 import { AuthService } from '../../core/service/auth.service';
@@ -12,7 +16,7 @@ import { UserProfile } from '../../core/model/user.interface';
 import { passwordStrengthValidator } from '../../core/validators/password-strength.validator';
 
 @Component({
-  imports: [MaterialModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatDividerModule, MatFormFieldModule, MatInputModule],
   selector: 'app-profile',
   styleUrl: './profile.component.scss',
   templateUrl: './profile.component.html',

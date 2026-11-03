@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guard/auth.guard';
 import { HomeComponent } from './pages/home/home.component';
-import { LoginComponent } from './pages/login/login.component';
-import { SignupComponent } from './pages/signup/signup.component';
-import { TopicsComponent } from './pages/topics/topics.component';
-import { PostsComponent } from './pages/posts/posts.component';
-import { CreatepostComponent } from './pages/createpost/createpost.component';
-import { PostDetailComponent } from './pages/post-detail/post-detail.component';
-import { ProfileComponent } from './pages/profile/profile.component';
 
 export const routes: Routes = [
     {
@@ -16,35 +9,35 @@ export const routes: Routes = [
     },
     {
         path: 'login',
-        component: LoginComponent
+        loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent)
     },
     {
         path: 'signup',
-        component: SignupComponent
+        loadComponent: () => import('./pages/signup/signup.component').then(m => m.SignupComponent)
     },
     {
         path: 'topics',
-        component: TopicsComponent,
+        loadComponent: () => import('./pages/topics/topics.component').then(m => m.TopicsComponent),
         canActivate: [authGuard]
     },
     {
         path: 'posts',
-        component: PostsComponent,
+        loadComponent: () => import('./pages/posts/posts.component').then(m => m.PostsComponent),
         canActivate: [authGuard]
     },
     {
         path: 'posts/new',
-        component: CreatepostComponent,
+        loadComponent: () => import('./pages/createpost/createpost.component').then(m => m.CreatepostComponent),
         canActivate: [authGuard]
     },
     {
         path: 'posts/:id',
-        component: PostDetailComponent,
+        loadComponent: () => import('./pages/post-detail/post-detail.component').then(m => m.PostDetailComponent),
         canActivate: [authGuard]
     },
     {
         path: 'profile',
-        component: ProfileComponent,
+        loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent),
         canActivate: [authGuard]
     },
 ];
