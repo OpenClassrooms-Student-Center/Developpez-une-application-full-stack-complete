@@ -66,9 +66,7 @@
               "aot": false,
               "optimization": false,
               "extractLicenses": false,
-              "polyfills": [
-                "zone.js"
-              ]
+              "polyfills": []
             }
           },
           "defaultConfiguration": "production"

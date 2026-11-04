@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { of, throwError } from 'rxjs';
 import { CreatepostComponent } from './createpost.component';
@@ -10,6 +10,7 @@ import { Topic } from '../../core/model/topic.interface';
 describe('CreatepostComponent', () => {
   let component: CreatepostComponent;
   let fixture: ComponentFixture<CreatepostComponent>;
+  let router: Router;
   const postServiceMock = { create: vi.fn() };
   const topicServiceMock = { all: vi.fn() };
 
@@ -33,6 +34,7 @@ describe('CreatepostComponent', () => {
     })
       .compileComponents();
 
+    router = TestBed.inject(Router);
     fixture = TestBed.createComponent(CreatepostComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -48,12 +50,14 @@ describe('CreatepostComponent', () => {
     expect(component['topics']()).toEqual(topicList);
   });
 
-  it('should call create with the form value on submit', () => {
+  it('should call create with the form value on submit and open the created post', () => {
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     component['form'].setValue({ title: 'titleOne', content: 'contentOne', topicId: 10 });
 
     component['onSubmit']();
 
     expect(postServiceMock.create).toHaveBeenCalledWith({ title: 'titleOne', content: 'contentOne', topicId: 10 });
+    expect(navigateSpy).toHaveBeenCalledWith(['/posts', 1]);
   });
 
   it('should set onError when the creation fails', () => {
