@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -16,6 +16,7 @@ import { Topic } from '../../core/model/topic.interface';
   selector: 'app-createpost',
   styleUrl: './createpost.component.scss',
   templateUrl: './createpost.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreatepostComponent {
 
@@ -26,7 +27,7 @@ export class CreatepostComponent {
 
   protected readonly topics = toSignal(this.topicService.all(), { initialValue: [] as Topic[] });
 
-  protected onError = false;
+  protected readonly onError = signal(false);
 
   protected form = this.formBuilder.nonNullable.group({
     title: ['', [Validators.required]],
@@ -35,7 +36,7 @@ export class CreatepostComponent {
   });
 
   protected onSubmit(): void {
-    this.onError = false;
+    this.onError.set(false);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -43,7 +44,7 @@ export class CreatepostComponent {
 
     this.postService.create(this.form.getRawValue()).subscribe({
       next: post => this.router.navigate(['/posts', post.id]),
-      error: () => this.onError = true
+      error: () => this.onError.set(true)
     });
   }
 }

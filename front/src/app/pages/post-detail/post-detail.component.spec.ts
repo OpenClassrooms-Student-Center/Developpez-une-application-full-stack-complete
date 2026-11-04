@@ -83,7 +83,7 @@ describe('PostDetailComponent', () => {
 
       component['onSubmit']();
 
-      expect(component['onError']).toBe(true);
+      expect(component['onError']()).toBe(true);
     });
   });
 });

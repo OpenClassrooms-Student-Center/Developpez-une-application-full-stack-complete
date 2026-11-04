@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AuthService } from '../../core/service/auth.service';
 import { UserNavbarComponent } from '../user-navbar/user-navbar.component';
 
@@ -6,7 +6,8 @@ import { UserNavbarComponent } from '../user-navbar/user-navbar.component';
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
-  imports: [UserNavbarComponent]
+  imports: [UserNavbarComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarComponent {
   private authService = inject(AuthService);

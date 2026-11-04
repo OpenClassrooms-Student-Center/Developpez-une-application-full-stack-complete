@@ -30,7 +30,7 @@
         <mat-label>Mot de passe</mat-label>
         <input
           matInput
-          [type]="hide ? 'password' : 'text'"
+          [type]="hide() ? 'password' : 'text'"
           formControlName="password"
           autocomplete="new-password"
           data-cy="signup-password"
@@ -39,11 +39,11 @@
           mat-icon-button
           matSuffix
           type="button"
-          (click)="hide = !hide"
-          [attr.aria-label]="hide ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
-          [attr.aria-pressed]="hide"
+          (click)="toggleHide()"
+          [attr.aria-label]="hide() ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
+          [attr.aria-pressed]="hide()"
         >
-          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+          <mat-icon>{{ hide() ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
       </mat-form-field>
 
@@ -51,7 +51,7 @@
         S'inscrire
       </button>
 
-      @if (onError) {
+      @if (onError()) {
         <p class="form-error" data-cy="signup-error">L'inscription a échoué. Vérifie les informations saisies.</p>
       }
     </form>

@@ -60,7 +60,7 @@
         </button>
       </form>
 
-      @if (onError) {
+      @if (onError()) {
         <p class="form-error" data-cy="comment-error">Une erreur est survenue.</p>
       }
     </section>

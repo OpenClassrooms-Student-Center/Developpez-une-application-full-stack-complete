@@ -29,7 +29,7 @@
       Créer
     </button>
 
-    @if (onError) {
+    @if (onError()) {
       <p class="form-error" data-cy="create-post-error">Une erreur est survenue.</p>
     }
   </form>

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -20,6 +20,7 @@ import { Comment } from '../../core/model/comment.interface';
   selector: 'app-post-detail',
   styleUrl: './post-detail.component.scss',
   templateUrl: './post-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostDetailComponent {
 
@@ -52,7 +53,7 @@ export class PostDetailComponent {
   }
 
   protected readonly comments = signal<Comment[]>([]);
-  protected onError = false;
+  protected readonly onError = signal(false);
 
   protected form = this.formBuilder.nonNullable.group({
     content: ['', [Validators.required]]
@@ -63,13 +64,13 @@ export class PostDetailComponent {
   }
 
   protected onSubmit(): void {
-    this.onError = false;
+    this.onError.set(false);
     this.commentService.create(this.postId(), this.form.getRawValue()).subscribe({
       next: () => {
         this.form.reset();
         this.loadComments();
       },
-      error: () => this.onError = true
+      error: () => this.onError.set(true)
     });
   }
 

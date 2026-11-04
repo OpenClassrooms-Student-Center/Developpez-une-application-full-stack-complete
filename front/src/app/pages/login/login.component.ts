@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,32 +13,34 @@ import { AuthService } from '../../core/service/auth.service';
   selector: 'app-login',
   styleUrl: './login.component.scss',
   templateUrl: './login.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
   private formBuilder = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
-  private cdr = inject(ChangeDetectorRef);
 
-  public hide = true;
-  public onError = false;
+  public readonly hide = signal(true);
+  public readonly onError = signal(false);
 
   public form = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
+  protected toggleHide(): void {
+    this.hide.update(value => !value);
+  }
+
   public onSubmit(): void {
-    this.onError = false;
+    this.onError.set(false);
     if (this.form.invalid) {
-      this.onError = true;
-      this.cdr.detectChanges();
+      this.onError.set(true);
       return;
     }
     this.authService.login(this.form.getRawValue()).pipe(
       catchError(() => {
-        this.onError = true;
-        this.cdr.detectChanges();
+        this.onError.set(true);
         return EMPTY;
       })
     ).subscribe({

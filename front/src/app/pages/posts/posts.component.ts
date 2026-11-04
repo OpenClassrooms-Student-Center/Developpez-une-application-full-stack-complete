@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,6 +12,7 @@ import { Post, PostOrder } from '../../core/model/post.interface';
   selector: 'app-posts',
   styleUrl: './posts.component.scss',
   templateUrl: './posts.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostsComponent {
 

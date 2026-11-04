@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,15 +14,15 @@ import { passwordStrengthValidator } from '../../core/validators/password-streng
   selector: 'app-signup',
   styleUrl: './signup.component.scss',
   templateUrl: './signup.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignupComponent {
   private formBuilder = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
-  private cdr = inject(ChangeDetectorRef);
 
-  public hide = true;
-  public onError = false;
+  public readonly hide = signal(true);
+  public readonly onError = signal(false);
 
   public form = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -30,17 +30,19 @@ export class SignupComponent {
     password: ['', [Validators.required, passwordStrengthValidator()]]
   });
 
+  protected toggleHide(): void {
+    this.hide.update(value => !value);
+  }
+
   public onSubmit(): void {
-    this.onError = false;
+    this.onError.set(false);
     if (this.form.invalid) {
-      this.onError = true;
-      this.cdr.detectChanges();
+      this.onError.set(true);
       return;
     }
     this.authService.register(this.form.getRawValue()).pipe(
       catchError(() => {
-        this.onError = true;
-        this.cdr.detectChanges();
+        this.onError.set(true);
         return EMPTY;
       })
     ).subscribe({

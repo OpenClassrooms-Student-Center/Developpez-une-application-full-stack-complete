@@ -1,4 +1,4 @@
-import { Component, HostListener, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, effect, inject, signal } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -12,7 +12,8 @@ import { AuthService } from '../../core/service/auth.service';
   selector: 'app-user-navbar',
   imports: [MatButtonModule, MatIconModule, MatToolbarModule, RouterLink, RouterLinkActive],
   templateUrl: './user-navbar.component.html',
-  styleUrl: './user-navbar.component.scss'
+  styleUrl: './user-navbar.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserNavbarComponent {
   private authService = inject(AuthService);

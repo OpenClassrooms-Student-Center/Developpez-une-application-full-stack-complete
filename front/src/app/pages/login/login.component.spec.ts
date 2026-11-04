@@ -54,7 +54,7 @@ describe('LoginComponent', () => {
 
     component.onSubmit();
 
-    expect(component.onError).toBe(true);
+    expect(component.onError()).toBe(true);
   });
 
   it('should redirect to the home page after a direct login', () => {

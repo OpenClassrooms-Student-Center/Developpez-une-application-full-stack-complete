@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TopicService } from '../../core/service/topic.service';
 import { Topic } from '../../core/model/topic.interface';
@@ -10,6 +10,7 @@ import { Subject, startWith, switchMap } from 'rxjs';
   selector: 'app-topics',
   styleUrl: './topics.component.scss',
   templateUrl: './topics.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TopicsComponent {
 

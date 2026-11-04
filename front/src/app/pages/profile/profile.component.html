@@ -36,7 +36,7 @@
       Sauvegarder
     </button>
 
-    @if (onError) {
+    @if (onError()) {
       <p class="form-error" data-cy="profile-error">Une erreur est survenue.</p>
     }
   </form>

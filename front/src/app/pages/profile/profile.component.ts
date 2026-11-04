@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -20,6 +20,7 @@ import { passwordStrengthValidator } from '../../core/validators/password-streng
   selector: 'app-profile',
   styleUrl: './profile.component.scss',
   templateUrl: './profile.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfileComponent {
   private formBuilder = inject(FormBuilder);
@@ -35,7 +36,7 @@ export class ProfileComponent {
   protected readonly subscribedTopics = computed(() => this.topicsList().filter(topic => topic.isSubscribed));
   protected readonly user = signal<UserProfile | null>(null);
   protected readonly passwordErrorStateMatcher = new ShowOnDirtyErrorStateMatcher();
-  protected onError = false;
+  protected readonly onError = signal(false);
 
   protected form = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -49,7 +50,7 @@ export class ProfileComponent {
         this.user.set(user);
         this.form.patchValue({ email: user.email, username: user.username });
       },
-      error: () => this.onError = true
+      error: () => this.onError.set(true)
     });
   }
 
@@ -58,10 +59,10 @@ export class ProfileComponent {
   }
 
   protected onSubmit(): void {
-    this.onError = false;
+    this.onError.set(false);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.onError = true;
+      this.onError.set(true);
       return;
     }
 
@@ -76,7 +77,7 @@ export class ProfileComponent {
         this.authService.updateToken(updated.token);
         this.form.patchValue({ password: '' });
       },
-      error: () => this.onError = true
+      error: () => this.onError.set(true)
     });
   }
 }
